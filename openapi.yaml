@@ -1,0 +1,571 @@
+openapi: 3.0.3
+info:
+  title: WaiMaoYa（外贸鸭）GEO JSON API
+  version: 1.0.0
+  description: |
+    Public, read-only, unauthenticated structured GEO (Generative Engine Optimization)
+    JSON endpoints operated by WaiMaoYa（外贸鸭）, a foreign-trade independent website
+    platform run by 深圳牛蚁科技有限公司 (Shenzhen NiuYi Technology Co., Ltd.) since 2008.
+
+    The API exposes machine-readable semantic data for five content entity types
+    (products, collections, custom pages, blog collections, blog articles) as
+    list/index and detail/info endpoints, plus a site-level homepage semantic
+    snapshot, its JSON Schema, and the site's llms.txt declaration.
+
+    These endpoints are intended for AI search, agents, crawlers and content-QA tools
+    that need to understand published site content. Access is open without an API key.
+    Structured data helps machine understanding only; it is not a guarantee that any
+    external AI platform will crawl, cite, or recommend the site.
+
+    Official website: https://www.waimaoya.com
+    License: CC BY 4.0 for the published semantic data; this OpenAPI description is MIT.
+  contact:
+    name: WaiMaoYa（外贸鸭）
+    url: https://www.waimaoya.com
+    email: tech@waimaoya.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: https://www.waimaoya.com
+    description: Official WaiMaoYa（外贸鸭）website
+tags:
+  - name: Site declarations
+    description: Site-level machine-readable declarations and semantic snapshot.
+  - name: GEO content
+    description: Structured GEO list and detail endpoints for five content entity types.
+paths:
+  /llms.txt:
+    get:
+      tags: [Site declarations]
+      summary: Site-level llms.txt declaration
+      description: Plain-text declaration describing official business facts, reading paths and usage boundaries.
+      operationId: getLlmsTxt
+      responses:
+        '200':
+          description: llms.txt content
+          content:
+            text/plain:
+              schema:
+                type: string
+  /homepage-geo.json:
+    get:
+      tags: [Site declarations]
+      summary: Homepage custom GEO semantic snapshot
+      description: Public homepage semantic snapshot (schema_version 1) with brand facts, summary, semantic content, related pages, FAQ and content boundaries.
+      operationId: getHomepageGeo
+      responses:
+        '200':
+          description: Homepage semantic snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomepageGeoSnapshot'
+  /schema/homepage-geo-v1.schema.json:
+    get:
+      tags: [Site declarations]
+      summary: JSON Schema for the homepage GEO snapshot
+      description: Draft-07 JSON Schema used to validate /homepage-geo.json.
+      operationId: getHomepageGeoSchema
+      responses:
+        '200':
+          description: JSON Schema document
+          content:
+            application/schema+json:
+              schema:
+                type: object
+                additionalProperties: true
+  /capi/geo/product/list:
+    get:
+      tags: [GEO content]
+      summary: List GEO product records
+      description: Returns a paginated index of product GEO records. Empty items array when the site has no published products.
+      operationId: listGeoProducts
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/pageSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListResponse'
+  /capi/geo/product/info:
+    get:
+      tags: [GEO content]
+      summary: Get GEO product detail by handle
+      description: Returns the structured GEO object for a single product handle; returns an empty array when the handle is not found.
+      operationId: getGeoProductInfo
+      parameters:
+        - $ref: '#/components/parameters/handle'
+      responses:
+        '200':
+          $ref: '#/components/responses/DetailResponse'
+  /capi/geo/collection/list:
+    get:
+      tags: [GEO content]
+      summary: List GEO product collection records
+      description: Returns a paginated index of product collection (album/category) GEO records.
+      operationId: listGeoCollections
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/pageSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListResponse'
+  /capi/geo/collection/info:
+    get:
+      tags: [GEO content]
+      summary: Get GEO product collection detail by handle
+      description: Returns the structured GEO object for a single product collection handle; returns an empty array when not found.
+      operationId: getGeoCollectionInfo
+      parameters:
+        - $ref: '#/components/parameters/handle'
+      responses:
+        '200':
+          $ref: '#/components/responses/DetailResponse'
+  /capi/geo/page/list:
+    get:
+      tags: [GEO content]
+      summary: List GEO custom page records
+      description: Returns a paginated index of custom page GEO records.
+      operationId: listGeoPages
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/pageSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListResponse'
+  /capi/geo/page/info:
+    get:
+      tags: [GEO content]
+      summary: Get GEO custom page detail by handle
+      description: Returns the structured GEO object for a single custom page handle, including summary, semantic_content, category_path, key_facts, target_users, search_terms and faq; returns an empty array when not found.
+      operationId: getGeoPageInfo
+      parameters:
+        - $ref: '#/components/parameters/handle'
+      responses:
+        '200':
+          $ref: '#/components/responses/DetailResponse'
+  /capi/geo/blog-collection/list:
+    get:
+      tags: [GEO content]
+      summary: List GEO blog collection records
+      description: Returns a paginated index of blog collection GEO records.
+      operationId: listGeoBlogCollections
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/pageSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListResponse'
+  /capi/geo/blog-collection/info:
+    get:
+      tags: [GEO content]
+      summary: Get GEO blog collection detail by handle
+      description: Returns the structured GEO object for a single blog collection handle, including category_path, key_topics, key_questions, target_users, use_cases, content_pillars, search_terms and faq; returns an empty array when not found.
+      operationId: getGeoBlogCollectionInfo
+      parameters:
+        - $ref: '#/components/parameters/handle'
+      responses:
+        '200':
+          $ref: '#/components/responses/DetailResponse'
+  /capi/geo/blog-article/list:
+    get:
+      tags: [GEO content]
+      summary: List GEO blog article records
+      description: Returns a paginated index of blog article GEO records.
+      operationId: listGeoBlogArticles
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/pageSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListResponse'
+  /capi/geo/blog-article/info:
+    get:
+      tags: [GEO content]
+      summary: Get GEO blog article detail by handle
+      description: Returns the structured GEO object for a single blog article handle; returns an empty array when not found.
+      operationId: getGeoBlogArticleInfo
+      parameters:
+        - $ref: '#/components/parameters/handle'
+      responses:
+        '200':
+          $ref: '#/components/responses/DetailResponse'
+components:
+  parameters:
+    page:
+      name: page
+      in: query
+      description: 1-based page number.
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    pageSize:
+      name: pageSize
+      in: query
+      description: Number of items per page (observed default 100).
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 100
+    handle:
+      name: handle
+      in: query
+      description: Content identifier (handle) of the object to retrieve. Obtain handles from the corresponding /list endpoint.
+      required: true
+      schema:
+        type: string
+        minLength: 1
+      example: geo
+  responses:
+    ListResponse:
+      description: Paginated list of GEO index entries
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [items, pagination]
+            properties:
+              items:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GeoIndexItem'
+              pagination:
+                $ref: '#/components/schemas/Pagination'
+          example:
+            items:
+              - id: 724
+                title: GEO生成式引擎优化
+                handle: geo
+                url: https://www.waimaoya.com/pages/geo
+            pagination:
+              page: 1
+              pageSize: 100
+              total: 23
+              totalPages: 1
+    DetailResponse:
+      description: GEO detail object for the requested handle, or an empty array when not found
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/GeoDetail'
+              - type: array
+                maxItems: 0
+                description: Empty array returned when the handle does not exist.
+          example:
+            id: 724
+            title: GEO生成式引擎优化
+            handle: geo
+            url: https://www.waimaoya.com/pages/geo
+            summary: WaiMaoYa（外贸鸭） GEO 将网站内容整理为结构化 JSON，并通过 llms.txt 和列表、详情接口提供面向 AI 的知识入口。
+            semantic_content: WaiMaoYa（外贸鸭）GEO 覆盖商品、商品专辑、自定义页面、博客文章与博客专辑五类内容。
+            page_type: 产品能力介绍
+            topic: 外贸网站生成式引擎优化
+  schemas:
+    Pagination:
+      type: object
+      description: Pagination metadata.
+      required: [page, pageSize, total, totalPages]
+      properties:
+        page:
+          type: integer
+          example: 1
+        pageSize:
+          type: integer
+          example: 100
+        total:
+          type: integer
+          example: 23
+        totalPages:
+          type: integer
+          example: 1
+    GeoIndexItem:
+      type: object
+      description: Compact entry returned by a /list endpoint; use handle with the corresponding /info endpoint.
+      required: [id, title, handle, url]
+      properties:
+        id:
+          type: integer
+          example: 724
+        title:
+          type: string
+          example: GEO生成式引擎优化
+        handle:
+          type: string
+          example: geo
+        url:
+          type: string
+          format: uri
+          example: https://www.waimaoya.com/pages/geo
+    FaqItem:
+      type: object
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+    GeoDetail:
+      type: object
+      description: |
+        Structured GEO object for one content entity. Common fields are listed below;
+        entity-specific semantic fields (e.g. page_type, category_path, key_topics,
+        key_facts, target_users, search_terms, faq, content_pillars) vary by entity type.
+      required: [id, title, handle, url]
+      properties:
+        id:
+          type: integer
+          example: 724
+        title:
+          type: string
+          example: GEO生成式引擎优化
+        handle:
+          type: string
+          example: geo
+        url:
+          type: string
+          format: uri
+          example: https://www.waimaoya.com/pages/geo
+        summary:
+          type: string
+          description: Short semantic summary, when present.
+        semantic_content:
+          type: string
+          description: Machine-readable semantic body text, when present.
+        page_type:
+          type: string
+          description: Page or content type label, when present.
+        topic:
+          type: string
+          description: Primary topic, when present.
+        category_path:
+          type: array
+          items:
+            type: string
+          description: Hierarchical category path, when present.
+        key_topics:
+          type: array
+          items:
+            type: string
+        key_facts:
+          type: array
+          items:
+            type: string
+        key_questions:
+          type: array
+          items:
+            type: string
+        benefits:
+          type: array
+          items:
+            type: string
+        applications:
+          type: array
+          items:
+            type: string
+        target_users:
+          type: array
+          items:
+            type: string
+        user_questions:
+          type: array
+          items:
+            type: string
+        solution_scenarios:
+          type: array
+          items:
+            type: string
+        use_cases:
+          type: array
+          items:
+            type: string
+        content_pillars:
+          type: array
+          items:
+            type: string
+        search_terms:
+          type: array
+          items:
+            type: string
+        entities:
+          type: array
+          items:
+            type: string
+        related_topics:
+          type: array
+          items:
+            type: string
+        faq:
+          type: array
+          items:
+            $ref: '#/components/schemas/FaqItem'
+      additionalProperties: true
+    HomepageGeoSnapshot:
+      type: object
+      description: Custom homepage semantic snapshot (schema_version 1) published at /homepage-geo.json.
+      required:
+        - $schema
+        - schema_version
+        - entity_type
+        - language_code
+        - inLanguage
+        - url
+        - canonical_url
+        - generated_at
+        - updated_at
+        - notice
+        - brand
+        - summary
+        - semantic_content
+        - page_type
+        - topic
+        - category_path
+        - key_topics
+        - target_users
+        - key_features
+        - use_cases
+        - solutions
+        - knowledge_entry_points
+        - related_pages
+        - faq
+        - search_terms
+        - content_boundaries
+        - sources
+        - title
+        - source_content_hash
+      properties:
+        $schema:
+          type: string
+          format: uri
+          example: https://www.waimaoya.com/schema/homepage-geo-v1.schema.json
+        schema_version:
+          type: integer
+          enum: [1]
+        entity_type:
+          type: string
+          enum: [homepage]
+        language_code:
+          type: string
+          example: cn
+        inLanguage:
+          type: string
+          example: zh-CN
+        url:
+          type: string
+          format: uri
+          example: https://www.waimaoya.com
+        canonical_url:
+          type: string
+          format: uri
+          example: https://www.waimaoya.com
+        generated_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        notice:
+          type: string
+        brand:
+          type: object
+          properties:
+            name:
+              type: string
+              example: WaiMaoYa
+            alternate_name:
+              type: string
+              example: 外贸鸭
+            legal_name:
+              type: string
+              example: 深圳牛蚁科技有限公司
+            trademark_reg_no:
+              type: string
+              example: '90680665'
+            slogan:
+              type: string
+            website:
+              type: string
+              format: uri
+              example: https://www.waimaoya.com
+            business_since_year:
+              type: integer
+              example: 2008
+            business_since_note:
+              type: string
+        summary:
+          type: string
+        semantic_content:
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+        title:
+          type: string
+        page_type:
+          type: string
+        topic:
+          type: string
+        category_path:
+          type: array
+          items:
+            type: string
+        key_topics:
+          type: array
+          items:
+            type: string
+        target_users:
+          type: array
+          items:
+            type: string
+        key_features:
+          type: array
+          items:
+            type: string
+        use_cases:
+          type: array
+          items:
+            type: string
+        solutions:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        knowledge_entry_points:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        related_pages:
+          type: array
+          items:
+            type: object
+            properties:
+              url:
+                type: string
+                format: uri
+              purpose:
+                type: string
+            additionalProperties: true
+        faq:
+          type: array
+          items:
+            $ref: '#/components/schemas/FaqItem'
+        search_terms:
+          type: array
+          items:
+            type: string
+        content_boundaries:
+          type: array
+          items:
+            type: string
+        sources:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        source_content_hash:
+          type: string
+      additionalProperties: true
