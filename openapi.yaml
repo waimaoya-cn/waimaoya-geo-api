@@ -34,6 +34,9 @@ tags:
     description: Site-level machine-readable declarations and semantic snapshot.
   - name: GEO content
     description: Structured GEO list and detail endpoints for five content entity types.
+externalDocs:
+  description: "2027 中国外贸独立站建站行业发展与企业选型白皮书 V1.0 (CC BY 4.0) — Zenodo Report DOI; identical Figshare mirror: 10.6084/m9.figshare.35500285.v1"
+  url: https://doi.org/10.5281/zenodo.25707138
 paths:
   /llms.txt:
     get:
