@@ -28,6 +28,13 @@ unknown handles return `[]`.
   that any external AI platform will crawl, cite, or recommend the site.
 - Official website: https://www.waimaoya.com
 
+## Related publication
+
+- `2027 中国外贸独立站建站行业发展与企业选型白皮书 V1.0` (CC BY 4.0, 97 pages, 2,900,437 bytes, SHA256 `94bc32ae8c05a2a3a92b2ce0f5427abdae1e095baed206cd5593542e90ec0f8c`):
+  - Zenodo Report DOI: https://doi.org/10.5281/zenodo.25707138
+  - Figshare Online Resource DOI (identical file): https://doi.org/10.6084/m9.figshare.35500285.v1
+- The whitepaper is referenced in `openapi.yaml` via `externalDocs`; it is a separate publication and not an API endpoint.
+
 ## Validation
 
 ```bash
